@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"f3b36f6a38e01735b334e7fd0bedee6e","name":"Проверка основной функциональности","statistic":{"failed":0,"broken":0,"skipped":0,"passed":16,"unknown":0,"total":16}},{"uid":"143ab7b7d09558091a8af224c7fcab39","name":"Раздел «Лента заказов»","statistic":{"failed":0,"broken":0,"skipped":0,"passed":6,"unknown":0,"total":6}}]}
