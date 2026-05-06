@@ -2,8 +2,13 @@ import allure
 from selenium.webdriver.common.by import By
 from locators import FeedPageLocators
 from .base_page import BasePage
+import urls
 
 class FeedPage(BasePage):
+
+    @allure.step("Перейти на страницу ленты заказов")
+    def navigate_to_feed(self):
+        self.open(f"{urls.MAIN_PAGE_URL}feed")
 
     @allure.step("Получить числовое значение счетчика")
     def get_counter_value(self, locator):

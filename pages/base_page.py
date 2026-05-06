@@ -6,6 +6,18 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 
+    def open(self, url): # Перейти по URL
+        self.driver.get(url)
+
+    def get_current_url(self): # Возвращает текущий URL страницы
+        return self.driver.current_url
+
+    def refresh_page(self): # Обновить страницу
+        self.driver.refresh()
+
+    def execute_script(self, script, *args): # Выполнить JS на странице 
+        return self.driver.execute_script(script, *args)
+
     def find_element(self, locator): # Найти элемент
         return self.wait.until(EC.visibility_of_element_located(locator))
 

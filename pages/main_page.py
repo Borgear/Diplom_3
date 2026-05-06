@@ -2,8 +2,26 @@ import allure
 from seletools.actions import drag_and_drop
 from .base_page import BasePage
 from locators import MainPageLocators
+import urls
 
 class MainPage(BasePage):
+    
+    @allure.step("Открыть главную страницу")
+    def navigate_to_main(self):
+        self.open(urls.MAIN_PAGE_URL)
+    
+    @allure.step("Записать токены в localStorage через JS")
+    def set_tokens(self, access_token, refresh_token):
+        self.execute_script(f"""
+            window.localStorage.setItem('accessToken', '{access_token}');
+            window.localStorage.setItem('refreshToken', '{refresh_token}');
+        """)
+
+    @allure.step("Найти элемент и проскроллить страницу до него.")
+    def scroll_to_element(self, locator):
+        element = self.find_element(locator)
+        self.execute_script("arguments[0].scrollIntoView();", element)
+
     @allure.step("Перейти на вкладку 'Булки'")
     def go_to_buns_tab(self):
         self.click_element(MainPageLocators.BUNS_TAB)

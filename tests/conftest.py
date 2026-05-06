@@ -2,6 +2,7 @@ import pytest
 import requests
 from selenium import webdriver
 import urls
+from pages import MainPage
 
 @pytest.fixture(params=["chrome", "firefox"]) 
 def driver(request): # Драйвер
@@ -27,10 +28,11 @@ def auth_tokens(): # Получение токена авторизации
 def authenticated_driver(driver, auth_tokens): # Авторизация через API для test_order_feed.py 
     access_token = auth_tokens.get('accessToken')
     refresh_token = auth_tokens.get('refreshToken')
-    driver.get(urls.MAIN_PAGE_URL)
-    driver.execute_script(f"""
-        window.localStorage.setItem('accessToken', '{access_token}');
-        window.localStorage.setItem('refreshToken', '{refresh_token}');
-    """)
-    driver.refresh()
+    
+    page=MainPage(driver)
+    page.navigate_to_main()
+    page.set_tokens(access_token, refresh_token)
+    page.refresh_page()
+    
+    
     return driver

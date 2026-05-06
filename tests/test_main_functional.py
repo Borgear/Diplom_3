@@ -9,16 +9,16 @@ class TestStellarBurgers:
 
     @allure.title("Переход по клику на «Конструктор»")
     def test_click_constructor_navigates_to_main(self, driver):
-        driver.get(urls.MAIN_PAGE_URL)
         page = MainPage(driver)
+        page.navigate_to_main()
         page.click_order_feed()
         page.click_constructor()
         assert driver.current_url == urls.MAIN_PAGE_URL
 
     @allure.title("Переход по клику на раздел «Лента заказов»")
     def test_click_order_feed(self, driver):
-        driver.get(urls.MAIN_PAGE_URL)
         page = MainPage(driver)
+        page.navigate_to_main()
         page.click_order_feed()
         assert urls.FEED_PATH in driver.current_url
 
@@ -32,12 +32,11 @@ class TestStellarBurgers:
     )
     def test_ingredient_counter_increases(self, driver, ingredient_type, tab_method, counter_method, ingredient_locator, delta):
         allure.dynamic.title(f"Увеличение счётчика ингредиента ({ingredient_type}) при добавлении в заказ")
-        driver.get(urls.MAIN_PAGE_URL)
         page = MainPage(driver)
+        page.navigate_to_main()
 
         getattr(page, tab_method)()
-        element = page.find_element(ingredient_locator)
-        driver.execute_script("arguments[0].scrollIntoView();", element)
+        page.scroll_to_element(ingredient_locator)
 
         private_counter_func = getattr(page, f"_{counter_method}")
         page.wait.until(lambda d: private_counter_func().isdigit())
@@ -63,8 +62,8 @@ class TestStellarBurgers:
         ]
     )
     def test_ingredient_modal_opens(self, driver, ingredient_type, method_name):
-        driver.get(urls.MAIN_PAGE_URL)
         page = MainPage(driver)
+        page.navigate_to_main()
         ingredient_name = getattr(page, method_name)()
 
         allure.dynamic.title(f"Открытие модального окна ингредиента «{ingredient_name}» с проверкой названия")

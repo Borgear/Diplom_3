@@ -2,7 +2,7 @@ import allure
 import pytest
 from pages import MainPage, FeedPage
 from locators import FeedPageLocators
-import urls
+
 
 @allure.feature("Раздел «Лента заказов»")
 class TestOrder:
@@ -15,16 +15,15 @@ class TestOrder:
         main_page = MainPage(authenticated_driver)
         feed_page = FeedPage(authenticated_driver)
 
-        feed_url = f"{urls.MAIN_PAGE_URL}feed"
-        authenticated_driver.get(feed_url)
+        feed_page.navigate_to_feed()
         before_value = feed_page.get_counter_value(counter_locator)
 
-        authenticated_driver.get(urls.MAIN_PAGE_URL)
+        main_page.navigate_to_main()
         raw_order_id = main_page.create_order()
         order_id = ''.join(filter(str.isdigit, raw_order_id))
         order_id = str(int(order_id))
 
-        authenticated_driver.get(feed_url)
+        feed_page.navigate_to_feed()
         assert feed_page.is_order_in_work(order_id), f"Заказ {order_id} не появился в работе"
         assert feed_page.wait_order_to_be_done(order_id), f"Заказ {order_id} не перешел в 'Готово'"
 
@@ -36,12 +35,12 @@ class TestOrder:
         main_page = MainPage(authenticated_driver)
         feed_page = FeedPage(authenticated_driver)
 
-        authenticated_driver.get(urls.MAIN_PAGE_URL)
+        main_page.navigate_to_main()
         raw_order_id = main_page.create_order()
         order_id = ''.join(filter(str.isdigit, raw_order_id))
         order_id = str(int(order_id))
 
-        authenticated_driver.get(f"{urls.MAIN_PAGE_URL}feed")
+        feed_page.navigate_to_feed()
         assert feed_page.is_order_in_work(order_id), \
             f"Заказ {order_id} не появился в разделе 'В работе'"
         
